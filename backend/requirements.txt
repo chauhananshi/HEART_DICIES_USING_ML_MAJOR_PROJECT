@@ -1,6 +1,11 @@
-flask
+Flask
 flask-cors
-scikit-learn
 joblib
 numpy
 pandas
+scikit-learn
+shap
+PyJWT
+Werkzeug
+gunicorn
+matplotlib

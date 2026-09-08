@@ -1,5 +1,5 @@
  <!-- frontend/index.html -->
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
@@ -13,7 +13,7 @@
         <div class="card">
             <h1><i class="fas fa-heartbeat"></i> Heart Disease Prediction</h1>
             <form id="heartForm">
-               <!-- </form>-- same inputs as before --> 
+                </form>-- same inputs as before 
                  <div class="input-group">
                     <label for="age">Age</label>
                     <input type="number" id="age" name="age" placeholder="Enter your age" required>
@@ -28,10 +28,23 @@
                     </select>
                 </div>
 
-                <div class="input-group">
+                <!-- <div class="input-group">
                     <label for="cp">Chest Pain Type</label>
                     <input type="number" id="cp" name="cp" min="0" max="3" placeholder="0-3" required>
-                </div>
+                </div> 
+
+
+
+                <div class="input-group">
+    <label for="cp">Chest Pain Type</label>
+    <select id="cp" name="cp" required>
+        <option value="">Select chest pain type</option>
+        <option value="1">Typical Angina</option>
+        <option value="2">Atypical Angina</option>
+        <option value="3">Non-anginal Pain</option>
+        <option value="4">Asymptomatic</option>
+    </select>
+</div>
 
                 <div class="input-group">
                     <label for="trestbps">Resting Blood Pressure</label>
@@ -52,10 +65,46 @@
                     </select>
                 </div>
 
-                <div class="input-group">
+                <!-- <div class="input-group">
                     <label for="restecg">Resting ECG</label>
                     <input type="number" id="restecg" name="restecg" min="0" max="2" placeholder="0-2" required>
-                </div>
+                    <select class="input-group" id="restecg" name="restecg" required> -->
+    <!-- <option value="">Select ECG result</option>
+    <option value="0">Normal</option>
+    <option value="1">ST-T Wave Abnormality</option>
+    <option value="2">Left Ventricular Hypertrophy</option>
+</select>
+                </div> 
+
+
+
+
+
+
+
+
+
+            <div class="input-group">
+    <label for="restecg">Resting ECG</label>
+
+    <select id="restecg" name="restecg" required>
+        <option value="">Select ECG result</option>
+        <option value="0">Normal</option>
+        <option value="1">ST-T Wave Abnormality</option>
+        <option value="2">Left Ventricular Hypertrophy</option>
+    </select>
+</div>
+
+
+
+              <!-- <select class="input-group" id="restecg" name="restecg" required>
+    <option value="">Select ECG result</option>
+    <option value="0">Normal</option>
+    <option value="1">ST-T Wave Abnormality</option>
+    <option value="2">Left Ventricular Hypertrophy</option>
+</select> 
+
+
 
                 <div class="input-group">
                     <label for="thalach">Max Heart Rate Achieved</label>
@@ -71,12 +120,88 @@
                     </select>
                 </div>
 
+
+                <div class="input-group">
+    <label for="oldpeak">ST Depression (Oldpeak)</label>
+    <input
+        type="number"
+        id="oldpeak"
+        name="oldpeak"
+        step="0.1"
+        min="0"
+        placeholder="e.g. 1.4"
+        required
+    >
+</div>
+
+<div class="input-group">
+    <label for="slope">ST Segment Slope</label>
+    <select id="slope" name="slope" required>
+        <option value="">Select</option>
+        <option value="1">Upsloping</option>
+        <option value="2">Flat</option>
+        <option value="3">Downsloping</option>
+    </select>
+</div>
+
+<div class="input-group">
+    <label for="ca">Major Vessels (CA)</label>
+    <select id="ca" name="ca" required>
+        <option value="">Select</option>
+        <option value="0">0</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+    </select>
+</div>
+
+<div class="input-group">
+    <label for="thal">Thalassemia (Thal)</label>
+    <select id="thal" name="thal" required>
+        <option value="">Select</option>
+        <option value="3">Normal</option>
+        <option value="6">Fixed Defect</option>
+        <option value="7">Reversible Defect</option>
+    </select>
+</div>
+
+
+
+
                 <button type="submit">Predict <i class="fas fa-arrow-right"></i></button>
             </form>
 
             <div id="result" class="result"></div>
         </div>
     </div>
+
+
+
+    <div class="history-section">
+
+    <div class="history-header">
+        <div>
+            <span class="history-label">PATIENT ANALYTICS</span>
+            <h2>Prediction History</h2>
+        </div>
+
+        <button
+            type="button"
+            id="refreshHistory"
+            class="history-refresh"
+        >
+            <i class="fas fa-rotate"></i>
+            Refresh
+        </button>
+    </div>
+
+    <div id="historyList">
+        <div class="history-empty">
+            No prediction history yet.
+        </div>
+    </div>
+
+</div>
 
     <script src="script.js"></script>
 </body>
@@ -85,4 +210,1706 @@
 
 
 
+ -->
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HeartAI - Heart Disease Prediction</title>
+
+    <link rel="stylesheet" href="./styles.css?v=10">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    >
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =========================
+         AUTH SCREEN
+    ========================== 
+
+    <div id="authScreen" class="auth-screen">
+
+        <div class="auth-card">
+
+            <div class="auth-icon">
+                <i class="fas fa-heart-pulse"></i>
+            </div>
+
+            <span class="auth-label">
+                HEARTAI
+            </span>
+
+            <h1 id="authTitle">
+                Welcome Back
+            </h1>
+
+            <p id="authSubtitle">
+                Sign in to access your cardiovascular risk dashboard.
+            </p>
+
+            <!-- Register-only name -
+            <div
+                id="registerNameGroup"
+                class="auth-input-group hidden"
+            >
+                <label for="registerName">Full Name</label>
+
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Enter your name"
+                >
+            </div>
+
+            <div class="auth-input-group">
+                <label for="authEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="authEmail"
+                    placeholder="you@example.com"
+                >
+            </div>
+
+            <div class="auth-input-group">
+                <label for="authPassword">Password</label>
+
+                <input
+                    type="password"
+                    id="authPassword"
+                    placeholder="Minimum 6 characters"
+                >
+            </div>
+
+            <button
+                type="button"
+                id="authButton"
+                class="auth-button"
+            >
+                Sign In
+            </button>
+
+            <div id="authMessage"></div>
+
+            <p class="auth-switch">
+                <span id="authSwitchText">
+                    Don't have an account?
+                </span>
+
+                <button
+                    type="button"
+                    id="switchAuth"
+                    class="text-button"
+                >
+                    Create account
+                </button>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         APPLICATION
+    ========================== 
+
+    <div id="appScreen" class="app-screen hidden">
+
+        <!-- TOP BAR 
+
+        <div class="topbar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fas fa-heart-pulse"></i>
+                </div>
+
+                <div>
+                    <strong>HeartAI</strong>
+                    <span>Risk Assessment</span>
+                </div>
+            </div>
+
+            <div class="user-area">
+
+                <div class="user-details">
+                    <span>Signed in as</span>
+                    <strong id="userName">
+                        User
+                    </strong>
+                </div>
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="logout-button"
+                >
+                    <i class="fas fa-right-from-bracket"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAIN CARD 
+
+        <div class="card">
+
+            <div class="hero-copy">
+
+                <span class="card-badge">
+                    ✦ AI HEALTHCARE PLATFORM
+                </span>
+
+                <h1>
+                    <i class="fas fa-heart-pulse"></i>
+                    Heart Disease Prediction
+                </h1>
+
+                <p>
+                    Enter the patient's clinical information to generate
+                    an AI-powered cardiovascular risk assessment.
+                </p>
+
+            </div>
+
+
+            <!-- FORM 
+
+            <form id="heartForm">
+
+                <div class="section-title">
+                    <span>01</span>
+                    Patient Information
+                </div>
+
+                <div class="input-group">
+                    <label for="age">Age</label>
+
+                    <input
+                        type="number"
+                        id="age"
+                        min="0"
+                        max="120"
+                        placeholder="Enter age"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="sex">Sex</label>
+
+                    <select id="sex" required>
+                        <option value="">Select sex</option>
+                        <option value="0">Female</option>
+                        <option value="1">Male</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="cp">Chest Pain Type</label>
+
+                    <select id="cp" required>
+                        <option value="">
+                            Select chest pain type
+                        </option>
+
+                        <option value="1">
+                            Typical Angina
+                        </option>
+
+                        <option value="2">
+                            Atypical Angina
+                        </option>
+
+                        <option value="3">
+                            Non-anginal Pain
+                        </option>
+
+                        <option value="4">
+                            Asymptomatic
+                        </option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="trestbps">
+                        Resting Blood Pressure
+                    </label>
+
+                    <input
+                        type="number"
+                        id="trestbps"
+                        min="0"
+                        max="250"
+                        placeholder="mm Hg"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="chol">
+                        Cholesterol
+                    </label>
+
+                    <input
+                        type="number"
+                        id="chol"
+                        min="0"
+                        max="700"
+                        placeholder="mg/dl"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="fbs">
+                        Fasting Blood Sugar > 120 mg/dl
+                    </label>
+
+                    <select id="fbs" required>
+                        <option value="">Select</option>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="restecg">
+                        Resting ECG
+                    </label>
+
+                    <select id="restecg" required>
+                        <option value="">
+                            Select ECG result
+                        </option>
+
+                        <option value="0">
+                            Normal
+                        </option>
+
+                        <option value="1">
+                            ST-T Wave Abnormality
+                        </option>
+
+                        <option value="2">
+                            Left Ventricular Hypertrophy
+                        </option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="thalach">
+                        Maximum Heart Rate
+                    </label>
+
+                    <input
+                        type="number"
+                        id="thalach"
+                        min="0"
+                        max="250"
+                        placeholder="BPM"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="exang">
+                        Exercise Induced Angina
+                    </label>
+
+                    <select id="exang" required>
+                        <option value="">Select</option>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="oldpeak">
+                        ST Depression (Oldpeak)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="oldpeak"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                        placeholder="e.g. 1.4"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="slope">
+                        ST Segment Slope
+                    </label>
+
+                    <select id="slope" required>
+                        <option value="">
+                            Select slope
+                        </option>
+
+                        <option value="1">
+                            Upsloping
+                        </option>
+
+                        <option value="2">
+                            Flat
+                        </option>
+
+                        <option value="3">
+                            Downsloping
+                        </option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="ca">
+                        Major Vessels
+                    </label>
+
+                    <select id="ca" required>
+                        <option value="">
+                            Select vessels
+                        </option>
+
+                        <option value="0">
+                            0 Vessels
+                        </option>
+
+                        <option value="1">
+                            1 Vessel
+                        </option>
+
+                        <option value="2">
+                            2 Vessels
+                        </option>
+
+                        <option value="3">
+                            3 Vessels
+                        </option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="thal">
+                        Thalassemia Result
+                    </label>
+
+                    <select id="thal" required>
+                        <option value="">
+                            Select result
+                        </option>
+
+                        <option value="3">
+                            Normal
+                        </option>
+
+                        <option value="6">
+                            Fixed Defect
+                        </option>
+
+                        <option value="7">
+                            Reversible Defect
+                        </option>
+                    </select>
+                </div>
+
+                <button
+                    type="submit"
+                    id="predictButton"
+                >
+                    Analyze Health Risk
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+
+            <!-- RESULT -->
+
+            <div id="result" class="result"></div>
+
+
+
+
+
+
+
+
+
+         <!-- ANALYTICS 
+<div class="analytics-section">
+
+    <div class="analytics-header">
+        <div>
+            <span class="analytics-label">HEALTH OVERVIEW</span>
+            <h2>Assessment Analytics</h2>
+        </div>
+    </div>
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+            <div class="analytics-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+
+            <div>
+                <span>Total Assessments</span>
+                <strong id="totalAssessments">0</strong>
+            </div>
+        </div>
+
+        <div class="analytics-card">
+            <div class="analytics-icon">
+                <i class="fas fa-triangle-exclamation"></i>
+            </div>
+
+            <div>
+                <span>High Risk</span>
+                <strong id="highRiskCount">0</strong>
+            </div>
+        </div>
+
+        <div class="analytics-card">
+            <div class="analytics-icon">
+                <i class="fas fa-wave-square"></i>
+            </div>
+
+            <div>
+                <span>Moderate Risk</span>
+                <strong id="moderateRiskCount">0</strong>
+            </div>
+        </div>
+
+        <div class="analytics-card">
+            <div class="analytics-icon">
+                <i class="fas fa-shield-heart"></i>
+            </div>
+
+            <div>
+                <span>Low Risk</span>
+                <strong id="lowRiskCount">0</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="average-risk">
+        <div>
+            <span>Average Risk Score</span>
+            <strong id="averageRisk">0.0%</strong>
+        </div>
+
+        <div class="average-track">
+            <div id="averageRiskBar"></div>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+            <!-- HISTORY 
+
+            <div class="history-section">
+
+                <div class="history-header">
+
+                    <div>
+                        <span class="history-label">
+                            PATIENT ANALYTICS
+                        </span>
+
+                        <h2>
+                            Prediction History
+                        </h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refreshHistory"
+                        class="history-refresh"
+                    >
+                        <i class="fas fa-rotate"></i>
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div id="historyList">
+
+                    <div class="history-empty">
+                        Loading history...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="./script.js?v=10"></script>
+
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HeartAI - Heart Disease Prediction</title>
+
+    <link rel="stylesheet" href="./styles.css?v=13">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    >
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =====================================================
+         AUTH SCREEN
+    ====================================================== -->
+
+    <div id="authScreen" class="auth-screen">
+
+        <div class="auth-card">
+
+            <div class="auth-icon">
+                <i class="fas fa-heart-pulse"></i>
+            </div>
+
+            <span class="auth-label">
+                HEARTAI
+            </span>
+
+            <h1 id="authTitle">
+                Welcome Back
+            </h1>
+
+            <p id="authSubtitle">
+                Sign in to access your cardiovascular risk dashboard.
+            </p>
+
+            <div
+                id="registerNameGroup"
+                class="auth-input-group hidden"
+            >
+                <label for="registerName">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Enter your name"
+                >
+            </div>
+
+            <div class="auth-input-group">
+
+                <label for="authEmail">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="authEmail"
+                    placeholder="you@example.com"
+                >
+
+            </div>
+
+            <div class="auth-input-group">
+
+                <label for="authPassword">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="authPassword"
+                    placeholder="Minimum 6 characters"
+                >
+
+            </div>
+
+            <button
+                type="button"
+                id="authButton"
+                class="auth-button"
+            >
+                Sign In
+            </button>
+
+            <div id="authMessage"></div>
+
+            <p class="auth-switch">
+
+                <span id="authSwitchText">
+                    Don't have an account?
+                </span>
+
+                <button
+                    type="button"
+                    id="switchAuth"
+                    class="text-button"
+                >
+                    Create account
+                </button>
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         APPLICATION
+    ====================================================== -->
+
+    <div id="appScreen" class="app-screen hidden">
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <i class="fas fa-heart-pulse"></i>
+                </div>
+
+                <div>
+                    <strong>
+                        HeartAI
+                    </strong>
+
+                    <span>
+                        Risk Assessment
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="user-area">
+
+                <div class="user-details">
+
+                    <span>
+                        Signed in as
+                    </span>
+
+                    <strong id="userName">
+                        User
+                    </strong>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="logout-button"
+                >
+                    <i class="fas fa-right-from-bracket"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAIN CARD -->
+
+        <div class="card">
+
+            <div class="hero-copy">
+
+                <span class="card-badge">
+                    ✦ AI HEALTHCARE PLATFORM
+                </span>
+
+                <h1>
+                    <i class="fas fa-heart-pulse"></i>
+                    Heart Disease Prediction
+                </h1>
+
+                <p>
+                    Enter the patient's clinical information to generate
+                    an AI-powered cardiovascular risk assessment.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 PATIENT FORM
+            ================================================== -->
+
+            <form id="heartForm">
+
+                <div class="section-title">
+
+                    <span>
+                        01
+                    </span>
+
+                    Patient Information
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="age">
+                        Age
+                    </label>
+
+                    <input
+                        type="number"
+                        id="age"
+                        min="18"
+                        max="100"
+                        placeholder="Enter age"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="sex">
+                        Sex
+                    </label>
+
+                    <select id="sex" required>
+
+                        <option value="">
+                            Select sex
+                        </option>
+
+                        <option value="0">
+                            Female
+                        </option>
+
+                        <option value="1">
+                            Male
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="cp">
+                        Chest Pain Type
+                    </label>
+
+                    <select id="cp" required>
+
+                        <option value="">
+                            Select chest pain type
+                        </option>
+
+                        <option value="1">
+                            Typical Angina
+                        </option>
+
+                        <option value="2">
+                            Atypical Angina
+                        </option>
+
+                        <option value="3">
+                            Non-anginal Pain
+                        </option>
+
+                        <option value="4">
+                            Asymptomatic
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="trestbps">
+                        Resting Blood Pressure
+                    </label>
+
+                    <input
+                        type="number"
+                        id="trestbps"
+                        placeholder="mm Hg"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="chol">
+                        Cholesterol
+                    </label>
+
+                    <input
+                        type="number"
+                        id="chol"
+                        placeholder="mg/dl"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="fbs">
+                        Fasting Blood Sugar &gt; 120 mg/dl
+                    </label>
+
+                    <select id="fbs" required>
+
+                        <option value="">
+                            Select
+                        </option>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="restecg">
+                        Resting ECG
+                    </label>
+
+                    <select id="restecg" required>
+
+                        <option value="">
+                            Select ECG result
+                        </option>
+
+                        <option value="0">
+                            Normal
+                        </option>
+
+                        <option value="1">
+                            ST-T Wave Abnormality
+                        </option>
+
+                        <option value="2">
+                            Left Ventricular Hypertrophy
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="thalach">
+                        Maximum Heart Rate
+                    </label>
+
+                    <input
+                        type="number"
+                        id="thalach"
+                        placeholder="BPM"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="exang">
+                        Exercise Induced Angina
+                    </label>
+
+                    <select id="exang" required>
+
+                        <option value="">
+                            Select
+                        </option>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="oldpeak">
+                        ST Depression (Oldpeak)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="oldpeak"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                        placeholder="e.g. 1.4"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="slope">
+                        ST Segment Slope
+                    </label>
+
+                    <select id="slope" required>
+
+                        <option value="">
+                            Select slope
+                        </option>
+
+                        <option value="1">
+                            Upsloping
+                        </option>
+
+                        <option value="2">
+                            Flat
+                        </option>
+
+                        <option value="3">
+                            Downsloping
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="ca">
+                        Major Vessels
+                    </label>
+
+                    <select id="ca" required>
+
+                        <option value="">
+                            Select vessels
+                        </option>
+
+                        <option value="0">
+                            0 Vessels
+                        </option>
+
+                        <option value="1">
+                            1 Vessel
+                        </option>
+
+                        <option value="2">
+                            2 Vessels
+                        </option>
+
+                        <option value="3">
+                            3 Vessels
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="thal">
+                        Thalassemia Result
+                    </label>
+
+                    <select id="thal" required>
+
+                        <option value="">
+                            Select result
+                        </option>
+
+                        <option value="3">
+                            Normal
+                        </option>
+
+                        <option value="6">
+                            Fixed Defect
+                        </option>
+
+                        <option value="7">
+                            Reversible Defect
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="predictButton"
+                >
+                    Analyze Health Risk
+
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+
+            <!-- =================================================
+                 PREDICTION RESULT
+            ================================================== -->
+
+            <div id="result" class="result"></div>
+
+
+            <!-- =================================================
+                 STEP 13 - ANALYTICS
+            ================================================== -->
+
+            <div class="analytics-section">
+
+                <div class="analytics-header">
+
+                    <div>
+
+                        <span class="analytics-label">
+                            HEALTH OVERVIEW
+                        </span>
+
+                        <h2>
+                            Assessment Analytics
+                        </h2>
+
+                    </div>
+
+                    <span class="live-indicator">
+                        <span></span>
+                        Live Data
+                    </span>
+
+                </div>
+
+
+                <div class="analytics-grid">
+
+                    <div class="analytics-card">
+
+                        <div class="analytics-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Total Assessments
+                            </span>
+
+                            <strong id="totalAssessments">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="analytics-card">
+
+                        <div class="analytics-icon">
+                            <i class="fas fa-triangle-exclamation"></i>
+                        </div>
+
+                        <div>
+
+                            <span>
+                                High Risk
+                            </span>
+
+                            <strong id="highRiskCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="analytics-card">
+
+                        <div class="analytics-icon">
+                            <i class="fas fa-wave-square"></i>
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Moderate Risk
+                            </span>
+
+                            <strong id="moderateRiskCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="analytics-card">
+
+                        <div class="analytics-icon">
+                            <i class="fas fa-shield-heart"></i>
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Low Risk
+                            </span>
+
+                            <strong id="lowRiskCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Average Risk -->
+
+                <div class="average-risk">
+
+                    <div>
+
+                        <span>
+                            Average Risk Score
+                        </span>
+
+                        <strong id="averageRisk">
+                            0.0%
+                        </strong>
+
+                    </div>
+
+                    <div class="average-track">
+
+                        <div id="averageRiskBar"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Risk Distribution -->
+
+                <div class="risk-distribution">
+
+                    <div class="distribution-header">
+
+                        <div>
+
+                            <span class="analytics-label">
+                                RISK DISTRIBUTION
+                            </span>
+
+                            <h3>
+                                Assessment Breakdown
+                            </h3>
+
+                        </div>
+
+                        <span id="distributionTotal">
+                            0 assessments
+                        </span>
+
+                    </div>
+
+
+                    <div class="distribution-bars">
+
+                        <div class="distribution-item">
+
+                            <div class="distribution-info">
+
+                                <span>
+                                    High Risk
+                                </span>
+
+                                <strong id="highRiskPercent">
+                                    0%
+                                </strong>
+
+                            </div>
+
+                            <div class="distribution-track">
+
+                                <div
+                                    id="highRiskBar"
+                                    class="distribution-fill high-bar"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="distribution-item">
+
+                            <div class="distribution-info">
+
+                                <span>
+                                    Moderate Risk
+                                </span>
+
+                                <strong id="moderateRiskPercent">
+                                    0%
+                                </strong>
+
+                            </div>
+
+                            <div class="distribution-track">
+
+                                <div
+                                    id="moderateRiskBar"
+                                    class="distribution-fill moderate-bar"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="distribution-item">
+
+                            <div class="distribution-info">
+
+                                <span>
+                                    Low Risk
+                                </span>
+
+                                <strong id="lowRiskPercent">
+                                    0%
+                                </strong>
+
+                            </div>
+
+                            <div class="distribution-track">
+
+                                <div
+                                    id="lowRiskBar"
+                                    class="distribution-fill low-bar"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- =====================================================
+     MODEL EVALUATION
+====================================================== -->
+
+<div class="evaluation-section">
+
+    <div class="evaluation-header">
+
+        <div>
+
+            <span class="evaluation-label">
+                MACHINE LEARNING PERFORMANCE
+            </span>
+
+            <h2>
+                Model Evaluation
+            </h2>
+
+            <p>
+                Performance comparison based on the held-out test set.
+            </p>
+
+        </div>
+
+        <div class="best-model-badge">
+            <i class="fas fa-trophy"></i>
+            <span id="bestModelName">
+                Random Forest
+            </span>
+        </div>
+
+    </div>
+
+
+    <!-- METRIC CARDS -->
+
+    <div class="metrics-grid">
+
+        <div class="metric-card">
+
+            <span>
+                Accuracy
+            </span>
+
+            <strong id="accuracyMetric">
+                --
+            </strong>
+
+            <small>
+                Overall correctness
+            </small>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <span>
+                Precision
+            </span>
+
+            <strong id="precisionMetric">
+                --
+            </strong>
+
+            <small>
+                Positive prediction quality
+            </small>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <span>
+                Recall
+            </span>
+
+            <strong id="recallMetric">
+                --
+            </strong>
+
+            <small>
+                Disease detection rate
+            </small>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <span>
+                F1 Score
+            </span>
+
+            <strong id="f1Metric">
+                --
+            </strong>
+
+            <small>
+                Precision-recall balance
+            </small>
+
+        </div>
+
+
+        <div class="metric-card metric-highlight">
+
+            <span>
+                ROC-AUC
+            </span>
+
+            <strong id="aucMetric">
+                --
+            </strong>
+
+            <small>
+                Classification performance
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- MODEL COMPARISON -->
+
+    <div class="comparison-panel">
+
+        <div class="comparison-heading">
+
+            <div>
+
+                <span class="evaluation-label">
+                    MODEL COMPARISON
+                </span>
+
+                <h3>
+                    Algorithm Performance
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <div id="modelComparison">
+            Loading model comparison...
+        </div>
+
+    </div>
+
+
+    <!-- CONFUSION MATRIX -->
+
+    <div class="confusion-panel">
+
+        <div class="comparison-heading">
+
+            <div>
+
+                <span class="evaluation-label">
+                    CLASSIFICATION ANALYSIS
+                </span>
+
+                <h3>
+                    Confusion Matrix
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="confusion-content">
+
+           <div id="confusionMatrixVisual" class="confusion-matrix-visual">
+    Loading...
+</div>
+
+            <div class="confusion-stats">
+
+                <div>
+                    <span>
+                        True Negative
+                    </span>
+
+                    <strong id="trueNegative">
+                        --
+                    </strong>
+                </div>
+
+
+                <div>
+                    <span>
+                        False Positive
+                    </span>
+
+                    <strong id="falsePositive">
+                        --
+                    </strong>
+                </div>
+
+
+                <div>
+                    <span>
+                        False Negative
+                    </span>
+
+                    <strong id="falseNegative">
+                        --
+                    </strong>
+                </div>
+
+
+                <div>
+                    <span>
+                        True Positive
+                    </span>
+
+                    <strong id="truePositive">
+                        --
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+            <!-- =================================================
+                 PREDICTION HISTORY
+            ================================================== -->
+
+            <div class="history-section">
+
+                <div class="history-header">
+
+                    <div>
+
+                        <span class="history-label">
+                            PATIENT ANALYTICS
+                        </span>
+
+                        <h2>
+                            Prediction History
+                        </h2>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refreshHistory"
+                        class="history-refresh"
+                    >
+
+                        <i class="fas fa-rotate"></i>
+
+                        Refresh
+
+                    </button>
+
+                </div>
+
+
+                <div id="historyList">
+
+                    <div class="history-empty">
+                        Loading history...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="./script.js?v=13"></script>
+
+</body>
+
+</html>
