@@ -6541,7 +6541,8 @@
 
 
 
-const API_BASE_URL = "http://127.0.0.1:5000";
+// const API_BASE_URL = "http://127.0.0.1:5000";
+const API_BASE_URL = "https://heartai-backend-7m88.onrender.com";
 
 const form = document.getElementById("heartForm");
 const resultDiv = document.getElementById("result");
